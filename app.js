@@ -628,7 +628,7 @@
 
     /* stjärnor */
     var r = L.stjR;
-    var px1 = W - r * 1.6, py1 = r * 2.0;
+    var px1 = W - r * 2.3, py1 = r * 2.0;   /* the box keeps a margin to the screen edge */
     ctx.save();
     ctx.globalAlpha = 0.96;
     ctx.fillStyle = '#fffdf6';
@@ -646,7 +646,10 @@
     if (textTid < 4.2 && texten) {
       var al = textTid < 3.4 ? 1 : 1 - (textTid - 3.4) / 0.8;
       ctx.save(); ctx.globalAlpha = Math.max(0, al);
-      kapell(texten, W / 2, H * (L.land ? 0.075 : 0.085), L.fs);
+      /* above the king's crown, which the bubble covered on a landscape screen */
+      var by = H * (L.land ? 0.075 : 0.085);
+      if (G.kung && G.kung.h > 10) by = Math.max(L.fs * 1.05 + 6, Math.min(by, G.kung.y - G.kung.h * 1.22 - L.fs * 1.05 - 4));
+      kapell(texten, W / 2, by, L.fs);
       ctx.restore();
     }
 
